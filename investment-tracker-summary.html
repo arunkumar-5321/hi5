@@ -1,0 +1,164 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Friends Investment Tracker v2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system,"Segoe UI",system-ui,sans-serif; font-size:14px; color:#1f2328; background:#fff; padding:24px; }
+  .container { max-width:760px; margin:0 auto; }
+  h1 { font-size:20px; color:#1F3864; border-bottom:3px solid #C9A227; padding-bottom:8px; margin-bottom:6px; }
+  .subtitle { color:#57606a; font-size:13px; margin-bottom:20px; }
+  h2 { font-size:13px; font-weight:700; color:#fff; background:#1F3864; padding:7px 12px; margin-bottom:0; border-radius:4px 4px 0 0; }
+  .card { border:1px solid #e5e7eb; border-radius:0 0 4px 4px; margin-bottom:18px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; }
+  th { background:#f7f8fa; font-size:12px; font-weight:600; color:#57606a; text-align:left; padding:7px 10px; border-bottom:1px solid #e5e7eb; }
+  td { padding:7px 10px; font-size:13px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:nth-child(even) td { background:#f7f8fa; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; }
+  .tag-inv  { background:#D6E4F7; color:#1F3864; }
+  .tag-loan { background:#FCE4D6; color:#9C0006; }
+  .tag-formula { background:#E8F5E9; color:#1E8449; }
+  .tag-rule { background:#FFF2CC; color:#7d5800; }
+  .tag-chart { background:#EDE7F6; color:#4527A0; }
+  .money { font-family:Consolas,monospace; color:#1E8449; font-weight:700; }
+  .changed { background:#FFF9C4; font-weight:700; color:#7d5800; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:18px; }
+  .kpi { border:1px solid #e5e7eb; border-radius:6px; padding:14px; text-align:center; }
+  .kpi-val { font-size:20px; font-weight:800; color:#1F3864; }
+  .kpi-sub { font-size:11px; color:#3b82d4; margin-top:1px; }
+  .kpi-lbl { font-size:11px; color:#57606a; margin-top:4px; }
+  .note { background:#FFF2CC; border-left:4px solid #C9A227; padding:10px 14px; font-size:13px; color:#4a3800; margin-bottom:18px; border-radius:0 4px 4px 0; }
+  .note-green { background:#e8f5e9; border-left:4px solid #1E8449; color:#1a3d1a; }
+  .formula-box { background:#f7f8fa; border:1px solid #e5e7eb; border-left:4px solid #3b82d4; border-radius:4px; padding:9px 12px; font-family:Consolas,monospace; font-size:12px; margin:4px 0 10px 0; }
+  .emi-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin-bottom:18px; }
+  .emi-box { border:1px solid #e5e7eb; border-radius:6px; padding:12px; text-align:center; }
+  .emi-n { font-size:22px; font-weight:800; color:#9C0006; }
+  .emi-detail { font-size:11px; color:#57606a; margin-top:4px; line-height:1.5; }
+  footer { text-align:center; font-size:12px; color:#57606a; border-top:1px solid #e5e7eb; padding-top:14px; margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Friends Investment Tracker v2 — Jul 2026 to Jun 2027</h1>
+  <p class="subtitle">File: <strong>Friends_Investment_Tracker_2026_27.xlsx</strong>  |  12 Sheets  |  5 Members  |  12-Month Projection</p>
+
+  <div class="note changed" style="border-color:#C9A227">
+    <strong>What changed in v2:</strong> Investment ROI updated from 1%/month to <strong>4%/year (0.3333%/month)</strong>. Loan interest stays at 1%/month. Single EMI sheet replaced with <strong>4 dedicated loan tabs</strong>: 3-EMI, 6-EMI, 9-EMI, 12-EMI.
+  </div>
+
+  <div class="grid2">
+    <div class="kpi">
+      <div class="kpi-val">4% / year</div>
+      <div class="kpi-sub">= 0.3333% / month</div>
+      <div class="kpi-lbl">Investment ROI (changed)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">1% / month</div>
+      <div class="kpi-sub">on outstanding balance</div>
+      <div class="kpi-lbl">Loan Interest (fixed)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">Rs 40,000</div>
+      <div class="kpi-sub">A+B+C=30k | D+E=10k</div>
+      <div class="kpi-lbl">Monthly Pool</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">6 months</div>
+      <div class="kpi-sub">Jul 2026 – Dec 2026</div>
+      <div class="kpi-lbl">Lock-in Period</div>
+    </div>
+  </div>
+
+  <h2>12-Sheet Workbook Structure</h2>
+  <div class="card">
+    <table>
+      <tr><th>Sheet</th><th>Purpose</th></tr>
+      <tr><td><strong>Rules and Formulas</strong></td><td>All rules + formula guide with investment and loan sections clearly separated</td></tr>
+      <tr><td><strong>Config</strong></td><td>Yellow editable cells: member amounts, annual ROI (4%), loan ROI (1%/mo), late fee, lock-in</td></tr>
+      <tr><td><strong>Member A / B / C / D / E</strong></td><td>12-month ledger with 4%/year interest, Paid/Pending dropdown, lock-in badge, cumulative interest</td></tr>
+      <tr><td><strong>Master Summary</strong></td><td>All 5 members side-by-side + Bar chart (monthly balances) + Line chart (cumulative interest)</td></tr>
+      <tr><td class="changed"><strong>Loan - 3 EMI</strong></td><td>3 equal principal installments + 1%/month interest — with editable loan amount</td></tr>
+      <tr><td class="changed"><strong>Loan - 6 EMI</strong></td><td>6 equal principal installments + 1%/month interest — with editable loan amount</td></tr>
+      <tr><td class="changed"><strong>Loan - 9 EMI</strong></td><td>9 equal principal installments + 1%/month interest — with editable loan amount</td></tr>
+      <tr><td class="changed"><strong>Loan - 12 EMI</strong></td><td>12 equal principal installments + 1%/month interest — with editable loan amount</td></tr>
+    </table>
+  </div>
+
+  <h2>Investment ROI Formula (4%/year)</h2>
+  <div class="card" style="padding:12px 14px">
+    <div class="formula-box">Monthly Interest = Opening Balance x (4 / 12 / 100)  =  Opening Balance x 0.003333</div>
+    <div class="formula-box">Closing Balance  = Opening Balance + Monthly Contribution + Monthly Interest</div>
+    <div class="formula-box">Annual ROI %     = (Total Interest Earned / Total Invested) x 100  ≈ 4%</div>
+  </div>
+
+  <h2>Loan EMI Formula (1%/month, equal principal)</h2>
+  <div class="card" style="padding:12px 14px">
+    <div class="formula-box">Principal per EMI = Loan Amount / Number of EMIs   (same every month)</div>
+    <div class="formula-box">Interest per EMI  = Outstanding Balance x 1%        (decreases each month)</div>
+    <div class="formula-box">EMI Total         = Principal Portion + Interest Portion</div>
+  </div>
+
+  <h2>4 Loan Tabs — Example: Rs 1,00,000 Loan</h2>
+  <div class="emi-grid">
+    <div class="emi-box">
+      <div class="emi-n">3-EMI</div>
+      <div class="emi-detail">
+        EMI 1: 33,333 + 1,000 = <strong>34,333</strong><br />
+        EMI 2: 33,333 +   667 = <strong>34,000</strong><br />
+        EMI 3: 33,334 +   333 = <strong>33,667</strong><br />
+        Total interest: <strong>Rs 2,000</strong>
+      </div>
+    </div>
+    <div class="emi-box">
+      <div class="emi-n">6-EMI</div>
+      <div class="emi-detail">
+        EMI 1: 16,667 + 1,000 = <strong>17,667</strong><br />
+        EMI 2: 16,667 +   833 = <strong>17,500</strong><br />
+        ...reducing...<br />
+        Total interest: <strong>Rs 3,500</strong>
+      </div>
+    </div>
+    <div class="emi-box">
+      <div class="emi-n">9-EMI</div>
+      <div class="emi-detail">
+        EMI 1: 11,111 + 1,000 = <strong>12,111</strong><br />
+        EMI 2: 11,111 +   889 = <strong>12,000</strong><br />
+        ...reducing...<br />
+        Total interest: <strong>Rs 5,000</strong>
+      </div>
+    </div>
+    <div class="emi-box">
+      <div class="emi-n">12-EMI</div>
+      <div class="emi-detail">
+        EMI 1:  8,333 + 1,000 = <strong>9,333</strong><br />
+        EMI 2:  8,333 +   917 = <strong>9,250</strong><br />
+        ...reducing...<br />
+        Total interest: <strong>Rs 6,500</strong>
+      </div>
+    </div>
+  </div>
+
+  <h2>Projected Final Balances at 12 Months (4%/year ROI)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Member</th><th>Monthly</th><th>Total Invested</th><th>Interest Earned</th><th>Final Balance</th></tr>
+      <tr><td>A</td><td class="money">Rs 10,000</td><td class="money">Rs 1,20,000</td><td class="money">Rs 2,224.62</td><td class="money">Rs 1,22,224.62</td></tr>
+      <tr><td>B</td><td class="money">Rs 10,000</td><td class="money">Rs 1,20,000</td><td class="money">Rs 2,224.62</td><td class="money">Rs 1,22,224.62</td></tr>
+      <tr><td>C</td><td class="money">Rs 10,000</td><td class="money">Rs 1,20,000</td><td class="money">Rs 2,224.62</td><td class="money">Rs 1,22,224.62</td></tr>
+      <tr><td>D</td><td class="money">Rs 5,000</td><td class="money">Rs 60,000</td><td class="money">Rs 1,112.31</td><td class="money">Rs 61,112.31</td></tr>
+      <tr><td>E</td><td class="money">Rs 5,000</td><td class="money">Rs 60,000</td><td class="money">Rs 1,112.31</td><td class="money">Rs 61,112.31</td></tr>
+      <tr style="background:#e8f5e9"><td><strong>TOTAL</strong></td><td class="money"><strong>Rs 40,000</strong></td><td class="money"><strong>Rs 4,80,000</strong></td><td class="money"><strong>Rs 8,898.48</strong></td><td class="money"><strong>Rs 4,88,898.48</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="note note-green">
+    <strong>How to use the loan tabs:</strong> Open any "Loan - N EMI" sheet → change the <em>Loan Amount</em> yellow cell → the full amortisation schedule recomputes automatically. Mark each EMI row as <em>Paid</em> or <em>Pending</em> using the dropdown. Add Rs 100 in the Late Fee column if payment comes after the 8th.
+  </div>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>
